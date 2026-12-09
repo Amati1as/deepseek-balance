@@ -4,6 +4,12 @@
 
 一款极简、轻量、支持双主题切换的 DeepSeek API 余额桌面查询软件。打开即查，无后台驻留，专注清晰呈现可用总余额、充值余额与赠金余额构成。
 
+## 宣传片与使用演示
+
+40 秒快速了解 DeepSeek Balance 的真实界面、双主题切换与 DPAPI 本机加密存储：
+
+https://github.com/user-attachments/assets/8d17ce41-ca0f-4537-ab8d-54a6ebc6f3e3
+
 ## 下载安装（推荐，免配置 Python）
 
 前往 [GitHub Releases](https://github.com/Amati1as/deepseek-balance/releases/latest) 下载最新 Windows 桌面端程序：

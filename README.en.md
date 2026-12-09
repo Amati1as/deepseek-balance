@@ -4,6 +4,12 @@
 
 A minimalist, lightweight desktop app with dual themes for checking your DeepSeek API account balance. Open to check immediately—no background daemon—presenting your available total balance alongside topped-up and granted credit breakdowns.
 
+## Demo Video
+
+Watch this 40-second retro pixel promo to see the real UI, dual themes, currency switching, and local DPAPI encryption in action:
+
+https://github.com/user-attachments/assets/8d17ce41-ca0f-4537-ab8d-54a6ebc6f3e3
+
 ## Download & Install (Recommended, No Python Required)
 
 Go to [GitHub Releases](https://github.com/Amati1as/deepseek-balance/releases/latest) to download the latest Windows desktop release:
