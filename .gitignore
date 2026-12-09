@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+env/
+
+# IDE & AI tools
+.claude/
+.vscode/
+.idea/
+tmpclaude-*
+
+# Local secrets & user config (never commit API keys)
+.env
+*.env
+.env.*
+*config*.json
+.deepseek_balance_config.json
+*.key
+*.pem
+
+# OS
+Thumbs.db
+.DS_Store
+desktop.ini
