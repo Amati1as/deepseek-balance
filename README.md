@@ -1,5 +1,7 @@
 # DeepSeek Balance
 
+**简体中文** | [English](README.en.md)
+
 一款极简、轻量、支持双主题切换的 DeepSeek API 余额桌面查询软件。打开即查，无后台驻留，专注清晰呈现可用总余额、充值余额与赠金余额构成。
 
 ## 下载安装（推荐，免配置 Python）
@@ -100,6 +102,8 @@ pip install pyinstaller
 │   └── test_core.py            # 核心解析、安全存储与运行时单元测试
 ├── deepseek_balance.pyw        # 无控制台启动入口
 ├── pyproject.toml
+├── README.md                   # 中文说明文档
+├── README.en.md                # 英文说明文档
 ├── requirements.txt
 └── LICENSE
 ```
