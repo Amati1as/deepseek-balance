@@ -14,17 +14,18 @@ https://github.com/user-attachments/assets/8d17ce41-ca0f-4537-ab8d-54a6ebc6f3e3
 
 Go to [GitHub Releases](https://github.com/Amati1as/deepseek-balance/releases/latest) to download the latest Windows desktop release:
 
-- **Windows Installer (Recommended)**: Download `DeepSeekBalance-Setup-v2.0.0.exe` and follow the setup wizard. It creates Desktop and Start Menu shortcuts automatically and supports standard uninstallation via Windows *Apps & Features*.
-- **Windows Portable Edition**: Download `DeepSeekBalance-Portable-v2.0.0-win64.zip`, extract it, and double-click `DeepSeekBalance.exe` directly.
+- **Windows Installer (Recommended)**: Download `DeepSeekBalance-Setup-v2.1.0.exe` and follow the setup wizard. It creates Desktop and Start Menu shortcuts automatically and supports standard uninstallation via Windows *Apps & Features*.
+- **Windows Portable Edition**: Download `DeepSeekBalance-Portable-v2.1.0-win64.zip`, extract it, and double-click `DeepSeekBalance.exe` directly.
 
 > End users do **not** need Python or any dependencies installed. Just launch the app and enter your own DeepSeek API key on first run.
 
 ## Features
 
-- **Minimalist Dual-Theme UI**: Built-in **Obsidian Dark** and **Swiss Alabaster Light** themes with seamless Windows 11/10 native title bar integration, one-click switching, and automatic preference persistence.
+- **High-Contrast Dual-Theme UI**: Built-in Dark and Light themes meeting WCAG AA contrast across every surface, with seamless Windows 11/10 native title bar integration and persistent preferences.
+- **Bilingual UI & Currency Coupling**: Toggle instantaneously between **Chinese (`CNY ¥`)** and **English (`USD $`)** via the header `中 | EN` switcher, clickable currency pill (`CNY ⇄` / `USD ⇄`), Settings dialog, or `Ctrl + L`. Single-currency accounts automatically convert via live reference FX rates with clear attribution.
+- **Unified Balance Instrument Card**: Clear total balance typography (click to copy), 4× supersampled segmented proportion bar, and integrated topped-up vs. granted breakdown with percentages.
 - **Complete Desktop Experience**: Single-instance window activation (re-launching focuses the existing window), dedicated taskbar app icon, Windows setup wizard, and standard uninstaller.
-- **Clear Balance Breakdown**: Hero card highlights total available balance and account status, paired with a topped-up vs. granted ratio bar, dual metric cards, and clickable multi-currency switching (`CNY` / `USD`).
-- **Standard-Library Networking & Crisp Vector Icons**: Uses Python's standard `urllib` with system TLS certificate verification, plus 4× supersampled anti-aliased icons via Pillow for sharp rendering on HiDPI displays.
+- **Standard-Library Networking & Crisp Vector Icons**: Uses Python's standard `urllib` with system TLS verification for balance & FX queries, plus 4× supersampled anti-aliased icons via Pillow for HiDPI sharpness.
 - **Privacy & Local Encrypted Storage**: **No API key is bundled in this repository or installer.** On first launch, a settings dialog prompts for your key, which is stored only in your user home directory—encrypted via Windows **DPAPI** by default.
 
 ## Privacy & Security
@@ -41,7 +42,8 @@ Go to [GitHub Releases](https://github.com/Amati1as/deepseek-balance/releases/la
 | Shortcut | Action |
 | --- | --- |
 | `F5` / `Ctrl + R` | Refresh balance |
-| `Ctrl + ,` | Open API Key settings |
+| `Ctrl + L` | Toggle language & currency (ZH ¥ / EN $) |
+| `Ctrl + ,` | Open API Key & preferences |
 | `Enter` / `Esc` | Save / Cancel in settings dialog |
 
 ## Run from Source & Local Packaging (Developers)
@@ -75,7 +77,7 @@ Install PyInstaller and run the build script (if Inno Setup 6 is installed local
 
 ```powershell
 pip install pyinstaller
-.\packaging\build_windows.ps1 -Version 2.0.0
+.\packaging\build_windows.ps1 -Version 2.1.0
 ```
 
 ## Project Structure
@@ -98,9 +100,10 @@ pip install pyinstaller
 ├── src/deepseek_balance/
 │   ├── __init__.py
 │   ├── __main__.py             # Package & desktop entry point (with single-instance guard)
-│   ├── api.py                  # DeepSeek balance API client
+│   ├── api.py                  # DeepSeek balance & FX rate API client
 │   ├── config.py               # Home-directory config & Windows DPAPI encryption
-│   ├── icons.py                # 4× supersampled anti-aliased icon renderer
+│   ├── i18n.py                 # Bilingual strings & language-currency mapping
+│   ├── icons.py                # 4× supersampled anti-aliased icons & ratio bar
 │   ├── runtime.py              # Frozen asset path, AppID, and single-instance mutex
 │   ├── theme.py                # Dual-theme design tokens & DWM titlebar integration
 │   └── ui.py                   # Main window and settings dialog

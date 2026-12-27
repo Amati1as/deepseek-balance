@@ -16,13 +16,22 @@ if str(SRC_DIR) not in sys.path:
 
 from deepseek_balance.api import (  # noqa: E402
     BalanceAPIError,
+    BalanceResponse,
+    CurrencyBalance,
     map_http_error,
     parse_balance_payload,
+    resolve_balance_for_currency,
 )
 from deepseek_balance.config import (  # noqa: E402
     AppConfig,
     ConfigStore,
     mask_api_key,
+)
+from deepseek_balance.i18n import (  # noqa: E402
+    currency_language,
+    language_currency,
+    normalize_language,
+    t,
 )
 from deepseek_balance.runtime import (  # noqa: E402
     SingleInstanceGuard,
@@ -91,6 +100,79 @@ class TestBalanceAPI(unittest.TestCase):
         self.assertIn("权限", map_http_error(403))
         self.assertIn("频繁", map_http_error(429))
         self.assertIn("502", map_http_error(502))
+        self.assertIn("Invalid", map_http_error(401, language="en"))
+        self.assertIn("Rate limited", map_http_error(429, language="en"))
+        self.assertIn("502", map_http_error(502, language="en"))
+
+    def test_resolve_balance_native_and_converted(self) -> None:
+        cny_only = BalanceResponse(
+            is_available=True,
+            balance_infos=[
+                CurrencyBalance(
+                    currency="CNY",
+                    total_balance="140.00",
+                    granted_balance="35.00",
+                    topped_up_balance="105.00",
+                )
+            ],
+        )
+        zh_bal = resolve_balance_for_currency(cny_only, "CNY", usd_to_cny_rate=7.0)
+        self.assertEqual(zh_bal.currency, "CNY")
+        self.assertEqual(zh_bal.symbol, "¥")
+        self.assertFalse(zh_bal.is_converted)
+        self.assertEqual(zh_bal.total_balance, "140.00")
+
+        en_bal = resolve_balance_for_currency(cny_only, "USD", usd_to_cny_rate=7.0)
+        self.assertEqual(en_bal.currency, "USD")
+        self.assertEqual(en_bal.symbol, "$")
+        self.assertTrue(en_bal.is_converted)
+        self.assertEqual(en_bal.source_currency, "CNY")
+        self.assertEqual(en_bal.total_balance, "20.00")
+        self.assertEqual(en_bal.topped_up_balance, "15.00")
+        self.assertEqual(en_bal.granted_balance, "5.00")
+
+        usd_only = BalanceResponse(
+            is_available=True,
+            balance_infos=[
+                CurrencyBalance(
+                    currency="USD",
+                    total_balance="10.00",
+                    granted_balance="2.00",
+                    topped_up_balance="8.00",
+                )
+            ],
+        )
+        converted_cny = resolve_balance_for_currency(usd_only, "CNY", usd_to_cny_rate=7.0)
+        self.assertTrue(converted_cny.is_converted)
+        self.assertEqual(converted_cny.currency, "CNY")
+        self.assertEqual(converted_cny.total_balance, "70.00")
+
+        dual = BalanceResponse(
+            is_available=True,
+            balance_infos=[
+                CurrencyBalance("CNY", "50.00", "0.00", "50.00"),
+                CurrencyBalance("USD", "12.00", "2.00", "10.00"),
+            ],
+        )
+        native_usd = resolve_balance_for_currency(dual, "USD", usd_to_cny_rate=7.0)
+        self.assertFalse(native_usd.is_converted)
+        self.assertEqual(native_usd.total_balance, "12.00")
+
+
+class TestI18n(unittest.TestCase):
+    def test_language_currency_coupling(self) -> None:
+        self.assertEqual(language_currency("zh"), "CNY")
+        self.assertEqual(language_currency("en"), "USD")
+        self.assertEqual(language_currency("invalid"), "CNY")
+        self.assertEqual(currency_language("CNY"), "zh")
+        self.assertEqual(currency_language("USD"), "en")
+        self.assertEqual(normalize_language("EN"), "en")
+        self.assertEqual(normalize_language("unknown"), "zh")
+
+    def test_localized_strings(self) -> None:
+        self.assertEqual(t("zh", "available_balance"), "可用总余额")
+        self.assertEqual(t("en", "available_balance"), "Available Balance")
+        self.assertIn("6.70", t("en", "source_converted", rate=6.7))
 
 
 class TestConfigStore(unittest.TestCase):
@@ -152,7 +234,31 @@ class TestConfigStore(unittest.TestCase):
 
     def test_mask_api_key(self) -> None:
         self.assertEqual(mask_api_key(""), "未配置 Key")
+        self.assertEqual(mask_api_key("", language="en"), "No API Key")
         self.assertEqual(mask_api_key(_synthetic_key("1234")), "sk-•••1234")
+
+    def test_language_and_fx_rate_persistence(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            cfg_path = Path(tmp) / "config.json"
+            store = ConfigStore(cfg_path)
+            store.save(
+                AppConfig(
+                    api_key=_synthetic_key("9999"),
+                    save_enabled=True,
+                    theme="dark",
+                    language="en",
+                    usd_cny_rate=6.6912,
+                )
+            )
+            loaded = store.load()
+            self.assertEqual(loaded.language, "en")
+            self.assertAlmostEqual(loaded.usd_cny_rate, 6.6912, places=4)
+
+            store.clear_api_key()
+            after_clear = store.load()
+            self.assertEqual(after_clear.api_key, "")
+            self.assertEqual(after_clear.language, "en")
+            self.assertAlmostEqual(after_clear.usd_cny_rate, 6.6912, places=4)
 
 
 class TestDesktopRuntime(unittest.TestCase):

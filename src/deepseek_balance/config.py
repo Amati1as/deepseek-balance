@@ -9,6 +9,8 @@ import os
 from pathlib import Path
 import sys
 
+from .i18n import DEFAULT_LANGUAGE, VALID_LANGUAGES, normalize_language, t
+
 DEFAULT_CONFIG_PATH = Path.home() / ".deepseek_balance_config.json"
 VALID_THEMES = ("dark", "light")
 
@@ -20,13 +22,15 @@ class AppConfig:
     api_key: str = ""
     save_enabled: bool = True
     theme: str = "dark"
+    language: str = DEFAULT_LANGUAGE
+    usd_cny_rate: float = 0.0
 
 
-def mask_api_key(api_key: str) -> str:
+def mask_api_key(api_key: str, language: str = DEFAULT_LANGUAGE) -> str:
     """返回脱敏后的 API Key 展示字符串，避免完整密钥暴露在界面上。"""
     key = api_key.strip()
     if not key:
-        return "未配置 Key"
+        return t(language, "no_api_key")
     if len(key) <= 8:
         return f"{key[:2]}•••{key[-2:]}" if len(key) > 4 else "••••"
     prefix = "sk-" if key.startswith("sk-") else key[:3]
@@ -164,6 +168,15 @@ class ConfigStore:
         if theme not in VALID_THEMES:
             theme = "dark"
 
+        language = normalize_language(raw.get("language", DEFAULT_LANGUAGE))
+        raw_rate = raw.get("usd_cny_rate", 0.0)
+        try:
+            usd_cny_rate = float(raw_rate)
+            if not (3.0 <= usd_cny_rate <= 15.0):
+                usd_cny_rate = 0.0
+        except (TypeError, ValueError):
+            usd_cny_rate = 0.0
+
         save_enabled = bool(raw.get("save_enabled", True))
         api_key = ""
 
@@ -181,15 +194,21 @@ class ConfigStore:
             api_key=api_key.strip(),
             save_enabled=save_enabled,
             theme=theme,
+            language=language,
+            usd_cny_rate=usd_cny_rate,
         )
 
     def save(self, config: AppConfig) -> None:
         """将配置安全写入用户目录；未启用记住或密钥为空时不写入任何密钥字段。"""
         theme = config.theme if config.theme in VALID_THEMES else "dark"
+        language = normalize_language(config.language)
         payload: dict[str, object] = {
             "save_enabled": bool(config.save_enabled),
             "theme": theme,
+            "language": language,
         }
+        if 3.0 <= config.usd_cny_rate <= 15.0:
+            payload["usd_cny_rate"] = round(float(config.usd_cny_rate), 4)
 
         cleaned_key = config.api_key.strip()
         if config.save_enabled and cleaned_key:
@@ -211,6 +230,14 @@ class ConfigStore:
                 pass
 
     def clear_api_key(self) -> None:
-        """清除已保存的 API Key，同时保留主题偏好。"""
+        """清除已保存的 API Key，同时保留主题与语言偏好。"""
         current = self.load()
-        self.save(AppConfig(api_key="", save_enabled=False, theme=current.theme))
+        self.save(
+            AppConfig(
+                api_key="",
+                save_enabled=False,
+                theme=current.theme,
+                language=current.language,
+                usd_cny_rate=current.usd_cny_rate,
+            )
+        )

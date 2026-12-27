@@ -14,17 +14,18 @@ https://github.com/user-attachments/assets/8d17ce41-ca0f-4537-ab8d-54a6ebc6f3e3
 
 前往 [GitHub Releases](https://github.com/Amati1as/deepseek-balance/releases/latest) 下载最新 Windows 桌面端程序：
 
-- **Windows 安装版（推荐）**：下载 `DeepSeekBalance-Setup-v2.0.0.exe`，双击按向导安装即可，自动生成桌面与开始菜单快捷方式，并支持在系统「应用和功能」中一键卸载。
-- **Windows 绿色便携版**：下载 `DeepSeekBalance-Portable-v2.0.0-win64.zip`，解压后直接双击 `DeepSeekBalance.exe` 运行。
+- **Windows 安装版（推荐）**：下载 `DeepSeekBalance-Setup-v2.1.0.exe`，双击按向导安装即可，自动生成桌面与开始菜单快捷方式，并支持在系统「应用和功能」中一键卸载。
+- **Windows 绿色便携版**：下载 `DeepSeekBalance-Portable-v2.1.0-win64.zip`，解压后直接双击 `DeepSeekBalance.exe` 运行。
 
 > 普通用户下载安装包后**无需安装 Python 或任何依赖**，首次打开直接输入自己的 DeepSeek API Key 即可使用。
 
 ## 特性
 
-- **极简双主题设计**：内置 **Obsidian Dark（深邃黑）** 与 **Swiss Alabaster（浅灰白）** 两套高对比度主题，Windows 11/10 下原生标题栏自动融合画布底色，支持一键切换并记住偏好。
+- **极简高对比度双主题设计**：内置深邃黑与浅灰白两套全量通过 WCAG AA 对比度校验的主题，Windows 11/10 原生标题栏自动融合画布底色，支持一键切换并记住偏好。
+- **中英双语与币种联动**：支持通过顶栏 `中 | EN` 分段开关、币种胶囊（`CNY ⇄` / `USD ⇄`）、设置弹窗或快捷键 `Ctrl + L` 一键切换中文版（人民币 `¥`）与英文版（美元 `$`）；单一币种账户自动按实时参考汇率换算展示。
+- **一体化余额仪表卡片**：大字号分层显示可用总余额（支持点击一键复制）、4× 超采样抗锯齿无接缝构成比例条与充值/赠金占比明细。
 - **完备桌面端体验**：支持单实例唤醒（重复点击图标自动聚焦已打开窗口）、任务栏独立应用图标、Windows 安装向导与标准卸载支持。
-- **余额构成一目了然**：Hero 卡片高亮显示可用总余额与账户状态，并附带「充值 / 赠金」比例条与双栏明细卡片，支持多币种（`CNY` / `USD`）点击切换。
-- **纯标准库网络与加密**：网络请求采用 Python 标准库 `urllib` + 系统证书校验；界面矢量图标基于 Pillow 4× 超采样抗锯齿绘制，高分屏下依然锐利。
+- **纯标准库网络与加密**：网络请求与汇率获取均采用 Python 标准库 `urllib` + 系统证书校验；界面矢量图标基于 Pillow 4× 超采样抗锯齿绘制，高分屏下依然锐利。
 - **隐私与本机安全存储**：**本软件及仓库不包含任何预设 API Key**。首次启动自动弹出配置窗口，密钥仅保存在当前用户主目录下，Windows 平台默认使用系统 **DPAPI** 本机加密存储。
 
 ## 隐私与安全说明
@@ -41,7 +42,8 @@ https://github.com/user-attachments/assets/8d17ce41-ca0f-4537-ab8d-54a6ebc6f3e3
 | 快捷键 | 功能 |
 | --- | --- |
 | `F5` / `Ctrl + R` | 刷新余额 |
-| `Ctrl + ,` | 打开 API Key 设置 |
+| `Ctrl + L` | 切换中英文与币种（中文 ¥ / EN $） |
+| `Ctrl + ,` | 打开 API Key 与语言设置 |
 | `Enter` / `Esc` | 设置窗口中保存 / 取消 |
 
 ## 从源码运行与本地打包（开发者）
@@ -75,7 +77,7 @@ python -m deepseek_balance
 
 ```powershell
 pip install pyinstaller
-.\packaging\build_windows.ps1 -Version 2.0.0
+.\packaging\build_windows.ps1 -Version 2.1.0
 ```
 
 ## 项目结构
@@ -98,9 +100,10 @@ pip install pyinstaller
 ├── src/deepseek_balance/
 │   ├── __init__.py
 │   ├── __main__.py             # 模块与桌面端启动入口（含单实例检测）
-│   ├── api.py                  # DeepSeek 余额接口客户端
+│   ├── api.py                  # DeepSeek 余额与参考汇率接口客户端
 │   ├── config.py               # 用户目录配置与 Windows DPAPI 加密
-│   ├── icons.py                # 4× 超采样抗锯齿图标绘制
+│   ├── i18n.py                 # 中英双语文案与语言-币种映射
+│   ├── icons.py                # 4× 超采样抗锯齿图标与比例条绘制
 │   ├── runtime.py              # 打包资源路径、AppID 与单实例互斥锁
 │   ├── theme.py                # 双主题设计 Token 与 DWM 标题栏适配
 │   └── ui.py                   # 主窗口与设置弹窗

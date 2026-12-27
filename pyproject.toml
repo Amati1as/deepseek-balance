@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "deepseek-balance"
-version = "2.0.0"
+version = "2.1.0"
 description = "极简高颜值 DeepSeek API 账户余额桌面查询工具"
 readme = "README.md"
 license = { file = "LICENSE" }

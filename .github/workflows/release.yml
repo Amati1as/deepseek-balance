@@ -7,9 +7,9 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: "Release version without leading v (e.g. 2.0.0)"
+        description: "Release version without leading v (e.g. 2.1.0)"
         required: false
-        default: "2.0.0"
+        default: "2.1.0"
 
 permissions:
   contents: write
@@ -45,7 +45,7 @@ jobs:
             $ver = $tag.TrimStart("v")
           } else {
             $ver = "${{ inputs.version }}"
-            if (-not $ver) { $ver = "2.0.0" }
+            if (-not $ver) { $ver = "2.1.0" }
             $tag = "v$ver"
           }
           "version=$ver" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
@@ -109,9 +109,10 @@ jobs:
           $notes = @"
           ## DeepSeek Balance $tag
 
-          - **安装版（推荐）**：下载 \`DeepSeekBalance-Setup-v$ver.exe\` 双击安装，内置桌面快捷方式与开始菜单入口，支持系统「应用和功能」一键卸载，无需配置 Python 环境。
-          - **绿色便携版**：下载 \`DeepSeekBalance-Portable-v$ver-win64.zip\` 解压后双击 \`DeepSeekBalance.exe\` 即可运行。
-          - **隐私安全**：安装包不包含任何预设 API Key，首次启动后密钥通过 Windows DPAPI 仅加密保存于本机 \`%USERPROFILE%\.deepseek_balance_config.json\`。
+          - **安装版（推荐）**：下载 ``DeepSeekBalance-Setup-v$ver.exe`` 双击安装，内置桌面快捷方式与开始菜单入口，支持系统「应用和功能」一键卸载，无需配置 Python 环境。
+          - **绿色便携版**：下载 ``DeepSeekBalance-Portable-v$ver-win64.zip`` 解压后双击 ``DeepSeekBalance.exe`` 即可运行。
+          - **新特性**：升级一体化高对比度 UI（WCAG AA 全量达标）、4× 超采样无接缝比例条与百分比显示、点击余额一键复制，并支持**中/英双语与人民币（CNY ¥）/ 美元（USD $）一键联动切换**（含自动参考汇率换算）。
+          - **隐私安全**：安装包不包含任何预设 API Key，首次启动后密钥通过 Windows DPAPI 仅加密保存于本机 ``%USERPROFILE%\.deepseek_balance_config.json``。
           "@
 
           gh release view "$tag" 2>$null
