@@ -2,22 +2,40 @@
 
 **简体中文** | [English](README.en.md)
 
-一款极简、轻量、支持双主题切换的 DeepSeek API 余额桌面查询软件。打开即查，无后台驻留，专注清晰呈现可用总余额、充值余额与赠金余额构成。
+[![Latest Release](https://img.shields.io/github/v/release/Amati1as/deepseek-balance?label=Release&color=3854E4)](https://github.com/Amati1as/deepseek-balance/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/Amati1as/deepseek-balance/total?label=Downloads&color=0D9488)](https://github.com/Amati1as/deepseek-balance/releases/latest)
+[![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011-1E293B)](#下载安装推荐免配置-python)
+[![License](https://img.shields.io/github/license/Amati1as/deepseek-balance?color=64748B)](LICENSE)
 
-## 宣传片与使用演示
+一款极简、轻量、支持中英双语与深浅双主题的 DeepSeek API 余额桌面查询软件。打开即查，无后台驻留，专注清晰呈现可用总余额、充值余额与赠金余额构成。
 
-40 秒快速了解 DeepSeek Balance 的真实界面、双主题切换与 DPAPI 本机加密存储：
+## 界面预览
 
-https://github.com/user-attachments/assets/8d17ce41-ca0f-4537-ab8d-54a6ebc6f3e3
+<p align="center">
+  <img src="assets/screenshots/preview-dark-zh.png" alt="深色主题 · 中文版（CNY）" width="320" />
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="assets/screenshots/preview-light-en.png" alt="浅色主题 · 英文版（USD）" width="320" />
+</p>
 
 ## 下载安装（推荐，免配置 Python）
 
-前往 [GitHub Releases](https://github.com/Amati1as/deepseek-balance/releases/latest) 下载最新 Windows 桌面端程序：
+直接点击下方链接下载最新版本，或前往 [GitHub Releases](https://github.com/Amati1as/deepseek-balance/releases/latest) 查看全部历史版本与校验值：
 
-- **Windows 安装版（推荐）**：下载 `DeepSeekBalance-Setup-v2.1.0.exe`，双击按向导安装即可，自动生成桌面与开始菜单快捷方式，并支持在系统「应用和功能」中一键卸载。
-- **Windows 绿色便携版**：下载 `DeepSeekBalance-Portable-v2.1.0-win64.zip`，解压后直接双击 `DeepSeekBalance.exe` 运行。
+| 版本类型 | 直接下载（v2.1.0） | 说明 |
+| --- | --- | --- |
+| **Windows 安装版（推荐）** | [DeepSeekBalance-Setup-v2.1.0.exe](https://github.com/Amati1as/deepseek-balance/releases/download/v2.1.0/DeepSeekBalance-Setup-v2.1.0.exe) | 双击按向导安装，自动创建桌面与开始菜单快捷方式，支持在系统「应用和功能」中标准卸载 |
+| **Windows 绿色便携版** | [DeepSeekBalance-Portable-v2.1.0-win64.zip](https://github.com/Amati1as/deepseek-balance/releases/download/v2.1.0/DeepSeekBalance-Portable-v2.1.0-win64.zip) | 免安装，解压后双击 `DeepSeekBalance.exe` 直接运行 |
+| **完整性校验** | [SHA256SUMS.txt](https://github.com/Amati1as/deepseek-balance/releases/download/v2.1.0/SHA256SUMS.txt) | 安装包与便携版的 SHA-256 校验值 |
 
-> 普通用户下载安装包后**无需安装 Python 或任何依赖**，首次打开直接输入自己的 DeepSeek API Key 即可使用。
+> **使用提示**
+> - 普通用户下载安装包后**无需安装 Python 或任何依赖**，首次打开直接输入自己的 DeepSeek API Key 即可使用。
+> - 由于个人开源安装包未购买商业代码签名证书，首次运行若弹出 Windows SmartScreen 提示「已保护你的电脑」，点击**「更多信息」→「仍要运行」**即可（所有安装包均由本仓库 [GitHub Actions](.github/workflows/release.yml) 公开透明自动构建，并附带 `SHA256SUMS.txt` 校验）。
+
+## 宣传片与使用演示
+
+40 秒了解 DeepSeek Balance 的基础交互、双主题切换与 DPAPI 本机加密存储：
+
+https://github.com/user-attachments/assets/8d17ce41-ca0f-4537-ab8d-54a6ebc6f3e3
 
 ## 特性
 
@@ -46,7 +64,7 @@ https://github.com/user-attachments/assets/8d17ce41-ca0f-4537-ab8d-54a6ebc6f3e3
 | `Ctrl + ,` | 打开 API Key 与语言设置 |
 | `Enter` / `Esc` | 设置窗口中保存 / 取消 |
 
-## 从源码运行与本地打包（开发者）
+## 从源码运行与发布新版本（开发者）
 
 ### 1. 环境准备
 
@@ -71,9 +89,16 @@ python -m pip install -e .
 python -m deepseek_balance
 ```
 
-### 3. 本地打包 Windows 桌面软件 / 安装包
+### 3. 本地打包或自动发布安装包
 
-安装 PyInstaller 后运行一键打包脚本（如本机已安装 Inno Setup 6，会同时生成 `Setup.exe` 与便携版 `.zip`）：
+- **自动发布（推荐）**：推送 `v*` 标签即可自动触发 GitHub Actions 跑单测、构建 `.exe` 安装包与便携 `.zip` 并发布到 GitHub Releases：
+
+```bash
+git tag -a v2.1.0 -m "Release v2.1.0"
+git push origin v2.1.0
+```
+
+- **本地打包**：安装 PyInstaller 后运行一键打包脚本（如本机已安装 Inno Setup 6，会同时生成 `Setup.exe` 与便携版 `.zip`）：
 
 ```powershell
 pip install pyinstaller
@@ -86,9 +111,10 @@ pip install pyinstaller
 .
 ├── .github/workflows/
 │   └── release.yml             # 自动测试、构建安装包并发布 GitHub Release
-├── assets/                     # 应用图标与品牌 Logo
+├── assets/                     # 应用图标、品牌 Logo 与界面预览图
 │   ├── deepseek_balance.ico
-│   └── logo.png
+│   ├── logo.png
+│   └── screenshots/
 ├── packaging/                  # Windows 桌面端打包与安装向导配置
 │   ├── build_windows.ps1
 │   ├── deepseek_balance.spec
@@ -108,7 +134,7 @@ pip install pyinstaller
 │   ├── theme.py                # 双主题设计 Token 与 DWM 标题栏适配
 │   └── ui.py                   # 主窗口与设置弹窗
 ├── tests/
-│   └── test_core.py            # 核心解析、安全存储与运行时单元测试
+│   └── test_core.py            # 核心解析、双语换算、安全存储与运行时单元测试
 ├── deepseek_balance.pyw        # 无控制台启动入口
 ├── pyproject.toml
 ├── README.md                   # 中文说明文档

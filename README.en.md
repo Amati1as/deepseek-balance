@@ -2,22 +2,40 @@
 
 [简体中文](README.md) | **English**
 
-A minimalist, lightweight desktop app with dual themes for checking your DeepSeek API account balance. Open to check immediately—no background daemon—presenting your available total balance alongside topped-up and granted credit breakdowns.
+[![Latest Release](https://img.shields.io/github/v/release/Amati1as/deepseek-balance?label=Release&color=3854E4)](https://github.com/Amati1as/deepseek-balance/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/Amati1as/deepseek-balance/total?label=Downloads&color=0D9488)](https://github.com/Amati1as/deepseek-balance/releases/latest)
+[![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011-1E293B)](#download--install-recommended-no-python-required)
+[![License](https://img.shields.io/github/license/Amati1as/deepseek-balance?color=64748B)](LICENSE)
 
-## Demo Video
+A minimalist, lightweight desktop app with dual themes and bilingual ZH/EN support for checking your DeepSeek API account balance. Open to check immediately—no background daemon—presenting your available total balance alongside topped-up and granted credit breakdowns.
 
-Watch this 40-second retro pixel promo to see the real UI, dual themes, currency switching, and local DPAPI encryption in action:
+## Interface Preview
 
-https://github.com/user-attachments/assets/8d17ce41-ca0f-4537-ab8d-54a6ebc6f3e3
+<p align="center">
+  <img src="assets/screenshots/preview-dark-zh.png" alt="Dark Theme · Chinese (CNY)" width="320" />
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="assets/screenshots/preview-light-en.png" alt="Light Theme · English (USD)" width="320" />
+</p>
 
 ## Download & Install (Recommended, No Python Required)
 
-Go to [GitHub Releases](https://github.com/Amati1as/deepseek-balance/releases/latest) to download the latest Windows desktop release:
+Click directly below to download the latest Windows build, or browse all versions on [GitHub Releases](https://github.com/Amati1as/deepseek-balance/releases/latest):
 
-- **Windows Installer (Recommended)**: Download `DeepSeekBalance-Setup-v2.1.0.exe` and follow the setup wizard. It creates Desktop and Start Menu shortcuts automatically and supports standard uninstallation via Windows *Apps & Features*.
-- **Windows Portable Edition**: Download `DeepSeekBalance-Portable-v2.1.0-win64.zip`, extract it, and double-click `DeepSeekBalance.exe` directly.
+| Package | Direct Download (v2.1.0) | Details |
+| --- | --- | --- |
+| **Windows Installer (Recommended)** | [DeepSeekBalance-Setup-v2.1.0.exe](https://github.com/Amati1as/deepseek-balance/releases/download/v2.1.0/DeepSeekBalance-Setup-v2.1.0.exe) | Standard setup wizard with Desktop & Start Menu shortcuts and Windows *Apps & Features* uninstaller |
+| **Windows Portable Edition** | [DeepSeekBalance-Portable-v2.1.0-win64.zip](https://github.com/Amati1as/deepseek-balance/releases/download/v2.1.0/DeepSeekBalance-Portable-v2.1.0-win64.zip) | No installation required—extract and double-click `DeepSeekBalance.exe` |
+| **Checksums** | [SHA256SUMS.txt](https://github.com/Amati1as/deepseek-balance/releases/download/v2.1.0/SHA256SUMS.txt) | SHA-256 verification hashes for all release binaries |
 
-> End users do **not** need Python or any dependencies installed. Just launch the app and enter your own DeepSeek API key on first run.
+> **Notes**
+> - End users do **not** need Python or any dependencies installed—just launch the app and enter your DeepSeek API key on first run.
+> - Because this open-source installer is unsigned, Windows SmartScreen may show a warning on first run. Click **More info → Run anyway** (all installers are built transparently via [GitHub Actions](.github/workflows/release.yml) with public `SHA256SUMS.txt`).
+
+## Demo Video
+
+Watch this 40-second retro pixel promo showcasing core interactions, dual themes, and local DPAPI encryption:
+
+https://github.com/user-attachments/assets/8d17ce41-ca0f-4537-ab8d-54a6ebc6f3e3
 
 ## Features
 
@@ -46,7 +64,7 @@ Go to [GitHub Releases](https://github.com/Amati1as/deepseek-balance/releases/la
 | `Ctrl + ,` | Open API Key & preferences |
 | `Enter` / `Esc` | Save / Cancel in settings dialog |
 
-## Run from Source & Local Packaging (Developers)
+## Run from Source & Releasing (Developers)
 
 ### 1. Prerequisites
 
@@ -71,9 +89,16 @@ python -m pip install -e .
 python -m deepseek_balance
 ```
 
-### 3. Build Windows Desktop Executable & Installer Locally
+### 3. Build Locally or Publish Automated Release
 
-Install PyInstaller and run the build script (if Inno Setup 6 is installed locally, both `Setup.exe` and the portable `.zip` will be generated):
+- **Automated GitHub Release (Recommended)**: Push a `v*` tag to trigger GitHub Actions to run tests, build both `Setup.exe` and portable `.zip`, and publish to GitHub Releases automatically:
+
+```bash
+git tag -a v2.1.0 -m "Release v2.1.0"
+git push origin v2.1.0
+```
+
+- **Local Packaging**: Install PyInstaller and run the build script (if Inno Setup 6 is installed locally, both `Setup.exe` and the portable `.zip` will be generated):
 
 ```powershell
 pip install pyinstaller
@@ -86,9 +111,10 @@ pip install pyinstaller
 .
 ├── .github/workflows/
 │   └── release.yml             # CI test, Windows packaging, and GitHub Release publishing
-├── assets/                     # App icon and brand logo
+├── assets/                     # App icon, brand logo, and UI previews
 │   ├── deepseek_balance.ico
-│   └── logo.png
+│   ├── logo.png
+│   └── screenshots/
 ├── packaging/                  # PyInstaller & Inno Setup packaging scripts
 │   ├── build_windows.ps1
 │   ├── deepseek_balance.spec
@@ -108,7 +134,7 @@ pip install pyinstaller
 │   ├── theme.py                # Dual-theme design tokens & DWM titlebar integration
 │   └── ui.py                   # Main window and settings dialog
 ├── tests/
-│   └── test_core.py            # Unit tests for API parsing, config security, and runtime
+│   └── test_core.py            # Unit tests for API, i18n, config security, and runtime
 ├── deepseek_balance.pyw        # Console-free Windows launcher
 ├── pyproject.toml
 ├── README.md                   # Chinese documentation
